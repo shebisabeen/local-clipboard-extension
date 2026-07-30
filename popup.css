@@ -1,0 +1,564 @@
+/* ===== CSS Variables — Dark Mode (default) ===== */
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1e2a38;
+  --bg-input: #0d1117;
+  --border-color: #2a3a4a;
+  --border-subtle: #1e2a38;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #4a5a6a;
+  --text-faint: #3a4a5c;
+  --accent: #00b4d8;
+  --accent-hover: #0096b7;
+  --accent-bg: #1a3a5c;
+  --accent-bg-hover: #1e4a70;
+  --drag-handle-color: #3a4a5c;
+  --drag-handle-hover: #6a7a8a;
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+  --scrollbar-thumb: #2a3a4a;
+  --empty-icon-stroke: #3a4a5c;
+  --shadow-accent: rgba(0, 180, 216, 0.15);
+  --shadow-accent-strong: rgba(0, 180, 216, 0.3);
+}
+
+/* ===== Light Mode ===== */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #f4f6f9;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e8ecf0;
+    --bg-input: #f4f6f9;
+    --border-color: #d0d7de;
+    --border-subtle: #e8ecf0;
+    --text-primary: #1a2332;
+    --text-secondary: #57606a;
+    --text-muted: #8c959f;
+    --text-faint: #b0bac4;
+    --accent: #0284a8;
+    --accent-hover: #016d8e;
+    --accent-bg: #ddf4ff;
+    --accent-bg-hover: #c8ecfa;
+    --drag-handle-color: #b0bac4;
+    --drag-handle-hover: #57606a;
+    --modal-overlay: rgba(0, 0, 0, 0.4);
+    --scrollbar-thumb: #d0d7de;
+    --empty-icon-stroke: #b0bac4;
+    --shadow-accent: rgba(2, 132, 168, 0.12);
+    --shadow-accent-strong: rgba(2, 132, 168, 0.25);
+  }
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  width: 400px;
+  min-height: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: background 0.2s, color 0.2s;
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+}
+body::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+body::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.app {
+  padding: 14px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.snippet-count {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ===== New Snippet Button ===== */
+.btn-new-snippet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+  transition: background 0.18s, transform 0.1s;
+  letter-spacing: 0.2px;
+}
+
+.btn-new-snippet:hover {
+  background: var(--accent-hover);
+}
+
+.btn-new-snippet:active {
+  transform: scale(0.97);
+}
+
+.btn-new-snippet-icon {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 400;
+  transition: transform 0.2s;
+}
+
+.btn-new-snippet.open .btn-new-snippet-icon {
+  transform: rotate(45deg);
+}
+
+/* ===== Add Form ===== */
+.add-form {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.25s ease;
+}
+
+.add-form.open {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.form-inner {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.18s;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: border-color 0.18s;
+  width: 100%;
+}
+
+.form-textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-add {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s;
+}
+
+.btn-add:hover {
+  background: var(--accent-hover);
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+/* ===== Snippets List ===== */
+.snippets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== Snippet Card ===== */
+.snippet-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+
+.snippet-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--shadow-accent);
+}
+
+.snippet-card.drag-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--shadow-accent-strong);
+}
+
+.snippet-card.dragging {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+/* Card Header Row */
+.snippet-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+
+/* Drag Handle */
+.drag-handle {
+  color: var(--drag-handle-color);
+  cursor: grab;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.15s;
+  user-select: none;
+}
+
+.drag-handle:hover {
+  color: var(--drag-handle-hover);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Copy Icon */
+.snippet-copy-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* Title / Label */
+.snippet-title-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.snippet-title-btn:hover {
+  color: var(--accent);
+}
+
+/* Action Buttons */
+.snippet-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  color: var(--text-secondary);
+}
+
+.btn-icon:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Expand/Collapse Button */
+.btn-expand {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: none;
+  cursor: pointer;
+  padding: 5px 7px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.btn-expand:hover {
+  background: var(--accent-bg-hover);
+}
+
+.btn-expand svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s;
+}
+
+.btn-expand.expanded svg {
+  transform: rotate(180deg);
+}
+
+/* Snippet Body (expanded content) */
+.snippet-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+.snippet-body.open {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.snippet-content {
+  padding: 10px 12px 12px 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.snippet-content:hover {
+  color: var(--text-primary);
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.empty-state svg {
+  width: 40px;
+  height: 40px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.empty-state strong {
+  color: var(--accent);
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 9999;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: scale(0.95);
+  transition: transform 0.2s;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-overlay.open .modal {
+  transform: scale(1);
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-cancel:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* ===== Scrollbar for snippets list ===== */
+.snippets-list::-webkit-scrollbar {
+  width: 4px;
+}
