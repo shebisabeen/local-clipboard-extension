@@ -2,6 +2,7 @@
 let snippets = [];
 let dragSrcIndex = null;
 let editingId = null;
+let currentTheme = 'device'; // 'light' | 'dark' | 'device'
 
 // ===== DOM References =====
 const toggleFormBtn = document.getElementById('toggleFormBtn');
@@ -19,6 +20,86 @@ const editTitle = document.getElementById('editTitle');
 const editText = document.getElementById('editText');
 const saveEditBtn = document.getElementById('saveEditBtn');
 const cancelEditBtn = document.getElementById('cancelEditBtn');
+const themeToggle = document.getElementById('themeToggle');
+const themeMenu = document.getElementById('themeMenu');
+
+// ===== Theme =====
+const THEME_ICONS = {
+  light: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+    <line x1="12" y1="2" x2="12" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="20" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="2" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  dark: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  device: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+};
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.body.classList.remove('theme-light', 'theme-dark');
+  if (theme === 'light') document.body.classList.add('theme-light');
+  if (theme === 'dark') document.body.classList.add('theme-dark');
+
+  // Update toggle icon
+  themeToggle.innerHTML = THEME_ICONS[theme];
+
+  // Update active state on menu options
+  document.querySelectorAll('.theme-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === theme);
+  });
+
+  // Persist
+  if (typeof chrome !== 'undefined' && chrome.storage) {
+    chrome.storage.local.set({ theme });
+  } else {
+    localStorage.setItem('lc_theme', theme);
+  }
+}
+
+function loadTheme() {
+  return new Promise((resolve) => {
+    if (typeof chrome !== 'undefined' && chrome.storage) {
+      chrome.storage.local.get(['theme'], (result) => {
+        resolve(result.theme || 'device');
+      });
+    } else {
+      resolve(localStorage.getItem('lc_theme') || 'device');
+    }
+  });
+}
+
+// Theme toggle button — open/close menu
+themeToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  themeMenu.classList.toggle('open');
+});
+
+// Theme option selection
+themeMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('.theme-option');
+  if (!btn) return;
+  applyTheme(btn.dataset.theme);
+  themeMenu.classList.remove('open');
+});
+
+// Close theme menu when clicking outside
+document.addEventListener('click', (e) => {
+  if (!themeMenu.contains(e.target) && !themeToggle.contains(e.target)) {
+    themeMenu.classList.remove('open');
+  }
+});
 
 // ===== Storage =====
 function loadSnippets() {
@@ -361,7 +442,9 @@ document.addEventListener('keydown', (e) => {
 
 // ===== Init =====
 async function init() {
-  snippets = await loadSnippets();
+  const [loadedSnippets, savedTheme] = await Promise.all([loadSnippets(), loadTheme()]);
+  snippets = loadedSnippets;
+  applyTheme(savedTheme);
   renderSnippets();
 }
 

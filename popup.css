@@ -23,9 +23,9 @@
   --shadow-accent-strong: rgba(0, 180, 216, 0.3);
 }
 
-/* ===== Light Mode ===== */
+/* ===== Device Light Mode (when no manual theme set) ===== */
 @media (prefers-color-scheme: light) {
-  :root {
+  body:not(.theme-dark):not(.theme-light) {
     --bg-primary: #f4f6f9;
     --bg-secondary: #ffffff;
     --bg-tertiary: #e8ecf0;
@@ -48,6 +48,56 @@
     --shadow-accent: rgba(2, 132, 168, 0.12);
     --shadow-accent-strong: rgba(2, 132, 168, 0.25);
   }
+}
+
+/* ===== Forced Light Theme ===== */
+body.theme-light {
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8ecf0;
+  --bg-input: #f4f6f9;
+  --border-color: #d0d7de;
+  --border-subtle: #e8ecf0;
+  --text-primary: #1a2332;
+  --text-secondary: #57606a;
+  --text-muted: #8c959f;
+  --text-faint: #b0bac4;
+  --accent: #0284a8;
+  --accent-hover: #016d8e;
+  --accent-bg: #ddf4ff;
+  --accent-bg-hover: #c8ecfa;
+  --drag-handle-color: #b0bac4;
+  --drag-handle-hover: #57606a;
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+  --scrollbar-thumb: #d0d7de;
+  --empty-icon-stroke: #b0bac4;
+  --shadow-accent: rgba(2, 132, 168, 0.12);
+  --shadow-accent-strong: rgba(2, 132, 168, 0.25);
+}
+
+/* ===== Forced Dark Theme ===== */
+body.theme-dark {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1e2a38;
+  --bg-input: #0d1117;
+  --border-color: #2a3a4a;
+  --border-subtle: #1e2a38;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #4a5a6a;
+  --text-faint: #3a4a5c;
+  --accent: #00b4d8;
+  --accent-hover: #0096b7;
+  --accent-bg: #1a3a5c;
+  --accent-bg-hover: #1e4a70;
+  --drag-handle-color: #3a4a5c;
+  --drag-handle-hover: #6a7a8a;
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+  --scrollbar-thumb: #2a3a4a;
+  --empty-icon-stroke: #3a4a5c;
+  --shadow-accent: rgba(0, 180, 216, 0.15);
+  --shadow-accent-strong: rgba(0, 180, 216, 0.3);
 }
 
 /* ===== Reset & Base ===== */
@@ -409,8 +459,12 @@ body::-webkit-scrollbar-thumb {
   transition: transform 0.2s;
 }
 
-.btn-expand.expanded svg {
+.btn-expand svg {
   transform: rotate(180deg);
+}
+
+.btn-expand.expanded svg {
+  transform: rotate(0deg);
 }
 
 /* Snippet Body (expanded content) */
@@ -556,6 +610,87 @@ body::-webkit-scrollbar-thumb {
 .btn-cancel:hover {
   background: var(--border-color);
   color: var(--text-primary);
+}
+
+/* ===== Theme Toggle Button ===== */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Theme Menu ===== */
+.theme-menu {
+  display: none;
+  flex-direction: row;
+  gap: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.theme-menu.open {
+  display: flex;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  min-width: 56px;
+}
+
+.theme-option:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-option.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme-option svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* ===== Scrollbar for snippets list ===== */
